@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 40" width="298" height="40" role="img" aria-label="Follow me on X @Bhavani_00007">
+  <rect x=".5" y=".5" width="297" height="39" rx="19.5" fill="#152f3a" stroke="#78a5a5"/>
+  <g transform="translate(15 10.5) scale(.8)" fill="#fff">
+    <path d="M18.9 1h3.4l-7.7 8.8L23.7 23h-7.1l-5.55-8L4 23H.6l8.84-10.13L.8 1h7.3l5.01 7.04Zm-1.22 19.7h1.86L6.94 3.2H4.97Z"/>
+  </g>
+  <text x="44" y="25.3" fill="#fffdf6" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold">Follow me on X</text>
+  <path d="M164 10v20" stroke="#609092"/>
+  <text x="176" y="25.3" fill="#b4ebe1" font-family="Arial,Helvetica,sans-serif" font-size="14">@Bhavani_00007</text>
+</svg>

@@ -1,6 +1,18 @@
-# Philosopher’s Path
+# <img src="../docs/icons/blossom.svg" width="34" height="34" align="absmiddle" alt=""> Philosopher’s Path
 
-[Original scene prompt](PROMPT.txt) · [Source code](src/) · [All three walks](../README.md)
+**Kyoto, Japan** &nbsp;·&nbsp; [All three walks](../README.md) &nbsp;·&nbsp; [Original prompt](PROMPT.txt) &nbsp;·&nbsp; [Source code](src/)
+
+<img src="../docs/images/kyoto-canal.webp" width="100%" alt="A sunlit canal and stone footbridge beneath an arch of pink cherry blossoms">
+
+Walk beside the canal under cherry blossoms. Stop at the stone lantern, then cross the granite bridge to watch petals drift through the reflections.
+
+<p align="center">
+  <img src="../docs/images/kyoto-lantern.webp" width="49%" alt="A stone lantern beside the shaded path and log fence">
+  <img src="../docs/images/kyoto-bridge.webp" width="49%" alt="Sunlight on the water from the middle of the footbridge">
+  <br><em>The stone lantern on the west bank and the canal seen from the bridge.</em>
+</p>
+
+## Take the walk
 
 Run `npm ci` and `npm run build` in this directory. Open the generated **Philosophers Path.html** in a browser with hardware-accelerated WebGL 2 and half-float color buffers. The standalone file embeds Three.js, the scene, shaders and texture maps. No internet connection or local server is needed. On first load it takes a moment to build the trees, compile the shaders and capture indirect light.
 
@@ -48,7 +60,7 @@ The movement tests cover the deck profile, both railings at several frame rates,
 
 ## References and materials
 
-The opening view follows the supplied photograph. Additional visual references came from [Nippon.com](https://www.nippon.com/es/guide-to-japan/gu003021/) and [Kyoto photographer Imamiya](https://www.imamiya.jp/haruhanakyoko/info/tetsugaku.htm). Reference photographs are not part of the renderer.
+The opening view follows the supplied photograph. Additional visual references came from [Nippon.com](https://www.nippon.com/es/guide-to-japan/gu003021/) and [Kyoto photographer Imamiya](https://www.imamiya.jp/haruhanakyoko/info/tetsugaku.htm). The renderer builds the scenery from code and local textures.
 
 The ten local texture maps are from five [CC0 Poly Haven materials](https://polyhaven.com/license).
 
@@ -59,3 +71,7 @@ The ten local texture maps are from five [CC0 Poly Haven materials](https://poly
 - [Mossy Rock](https://polyhaven.com/a/mossy_rock) by Rob Tuytel
 
 The [Three.js r187](https://github.com/mrdoob/three.js/releases/tag/r187) MIT license is included in the standalone file.
+
+---
+
+[← All three walks](../README.md) &nbsp;·&nbsp; [Follow me on X @Bhavani_00007](https://x.com/Bhavani_00007)

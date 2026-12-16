@@ -1,73 +1,124 @@
-# Three walks in Three.js
+<p align="center">
+  <img src="docs/three-walks.svg" width="100%" alt="Three Walks — Switzerland, Japan and Greece">
+</p>
 
-Explore a Swiss waterfall, a cherry-blossom canal in Kyoto, and the cliffs of Santorini. Each walk has its own source code, original text prompt, controls, and offline build.
+<p align="center">
+  Three first-person walks by <strong>Bhavy</strong>, built with <strong>Three.js</strong>, <strong>WebGL 2</strong> and <strong>Web Audio</strong>.
+</p>
 
-| Scene | Source | Original prompt | Build from the repository root |
-| --- | --- | --- | --- |
-| [Staubbach Falls, Switzerland](#staubbach-falls) | [Source](src/) | [Prompt](PROMPT.txt) | `npm ci && npm run standalone` |
-| [Philosopher’s Path, Japan](philosophers-path/README.md) | [Source](philosophers-path/src/) | [Prompt](philosophers-path/PROMPT.txt) | `cd philosophers-path && npm ci && npm run build` |
-| [Oia, Greece](oia/README.md) | [Source](oia/src/) | [Prompt](oia/PROMPT.txt) | `cd oia && npm ci && npm run build` |
+<p align="center">
+  <a href="https://x.com/Bhavani_00007"><img src="docs/follow.svg" width="268" alt="Follow me on X @Bhavani_00007"></a>
+</p>
 
-Run the command for the walk you want, then open the generated HTML file in that scene’s directory. Use **W A S D** to walk, drag to look around, or press **Space** for a guided stroll. Each scene uses WebGL 2 and generates its soundscape with Web Audio.
+<table>
+  <tr>
+    <th width="33%" align="center" valign="top"><img src="docs/icons/peaks.svg" width="28" height="28" align="absmiddle" alt=""><br><a href="docs/staubbach.md">Staubbach Falls</a><br><sub>Lauterbrunnen, Switzerland</sub></th>
+    <th width="33%" align="center" valign="top"><img src="docs/icons/blossom.svg" width="28" height="28" align="absmiddle" alt=""><br><a href="philosophers-path/README.md">Philosopher’s Path</a><br><sub>Kyoto, Japan</sub></th>
+    <th width="33%" align="center" valign="top"><img src="docs/icons/dome.svg" width="28" height="28" align="absmiddle" alt=""><br><a href="oia/README.md">Oia</a><br><sub>Santorini, Greece</sub></th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/staubbach.md"><img src="docs/images/staubbach-meadow.webp" width="100%" alt="Wildflowers along a timber fence, a chalet and Staubbach Falls against the Alps"></a><br>
+      <a href="PROMPT.txt"><strong>Original prompt</strong></a><br>
+      <sub><a href="src/">Code</a> · <a href="docs/staubbach.md">Guide</a></sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="philosophers-path/README.md"><img src="docs/images/kyoto-canal.webp" width="100%" alt="A sunlit canal and stone footbridge beneath an arch of pink cherry blossoms"></a><br>
+      <a href="philosophers-path/PROMPT.txt"><strong>Original prompt</strong></a><br>
+      <sub><a href="philosophers-path/src/">Code</a> · <a href="philosophers-path/README.md">Guide</a></sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="oia/README.md"><img src="docs/images/oia-steps.webp" width="100%" alt="Cascading bougainvillea and whitewashed steps above a blue dome and the Aegean"></a><br>
+      <a href="oia/PROMPT.txt"><strong>Original prompt</strong></a><br>
+      <sub><a href="oia/src/">Code</a> · <a href="oia/README.md">Guide</a></sub>
+    </td>
+  </tr>
+</table>
 
-## Staubbach Falls
+Select a screenshot to see two more views from that walk, its controls and how it was built.
 
-Explore Lauterbrunnen Valley in a first-person Three.js walk. Follow the meadow path past timber chalets, take the fork through the spruce grove, and look up through the spray at Staubbach Falls.
+## <img src="docs/icons/prompt.svg" width="28" height="28" align="absmiddle" alt=""> Scene prompts
 
-Run `npm ci` and `npm run dev`, then open the local URL in a WebGL 2 browser. To take the walk offline, run `npm run standalone` and open **Staubbach.html**. The generated file includes the scene, Three.js, and all 14 texture maps.
+Each **Original prompt** link opens the full text. Expand a short version below to copy it, or use the template for a place of your own.
 
-[Original scene prompt](PROMPT.txt) · [Render the 20-second film](film/README.md)
+<details>
+<summary><strong>Staubbach Falls · Meadow trail</strong></summary>
 
-### Walk
+```text
+Build a real-time first-person walk through Lauterbrunnen in Three.js.
+Start on a twin-track gravel path between wildflowers and timber fences.
+Pass a chalet, turn through the spruce grove and look up at Staubbach Falls.
+Use warm afternoon light, indirect bounce and windblown spray against rock.
+Let the rush of water grow louder as the walker approaches the basin.
+Include free movement, a guided walk and separate music and nature controls.
+```
 
-Press **Space** to follow the gravel path from the meadow. At the yellow sign the walk takes the right fork, passes through the spruce grove, and ends facing up at the falls. The walk takes about six minutes. Drag to look around at any point. Press any movement key to take over.
+</details>
 
-| Action | Control |
+<details>
+<summary><strong>Philosopher’s Path · Cherry blossom canal</strong></summary>
+
+```text
+Build a real-time Three.js walk along Kyoto’s Philosopher’s Path in spring.
+Arch mature cherry trees over the canal and the worn granite paving.
+Place a stone lantern beside the log fence and a low bridge between banks.
+Backlight the petals and let broken sunlight move over shallow, clear water.
+Blend footsteps, a running brook and birds with optional soft music.
+Let the walker explore both banks or follow a guided route onto the bridge.
+```
+
+</details>
+
+<details>
+<summary><strong>Oia · Cliffside steps</strong></summary>
+
+```text
+Build a real-time first-person walk down a winding stairway in Oia.
+Frame the opening with white plaster, a weathered blue door and flowers.
+Round the bend to reveal blue domes, a bell tower and boats in the caldera.
+Use late-afternoon sunlight, warm reflected light and glints on the Aegean.
+Layer the sea breeze, footfalls and distant bells with optional music.
+Support free walking, a guided descent and a pause at the overlook.
+```
+
+</details>
+
+<details>
+<summary><strong>Template for a new walk</strong></summary>
+
+```text
+Build a real-time first-person walk through [place] in Three.js.
+Start at [first viewpoint] and follow [route] toward [landmark].
+Model [materials and details] and animate [motion in the scene].
+Use [time of day], [weather] and indirect light to shape the view.
+Blend [nearby sounds] and [distant sounds] with optional music.
+Include keyboard and touch controls, free walking and a guided route.
+Test the route in a browser and capture [three specific viewpoints].
+```
+
+</details>
+
+## <img src="docs/icons/compass.svg" width="28" height="28" align="absmiddle" alt=""> Run a walk
+
+Use Node.js 22.12 or later, npm and a browser with hardware-accelerated WebGL 2.
+
+```sh
+git clone https://github.com/bhavani2-c/staubbach-falls.git
+cd staubbach-falls
+```
+
+Run `npm ci` in the folder for your walk, then build it there. The resulting HTML file runs offline.
+
+| Folder | Build and open |
 | --- | --- |
-| Walk and sidestep | W A S D |
-| Walk faster | Hold Shift |
-| Look around | Drag, or double-click to capture the mouse |
-| Release mouse or stop following | Esc |
-| Turn and tilt with keys | Left and right arrows, Q and E |
-| Move forward and back | Up and down arrows |
-| Follow the trail or stop | Space |
-| Jump to the meadow, chalet, falls, or junction | 1, 2, 3, 4 |
-| Nature sounds and piano | N and M independently |
-| Open controls | Map icon or ? |
-| Toggle full screen | F |
-| Hide or show controls | H |
+| Repository root | `npm run standalone` → `Staubbach.html` |
+| [philosophers-path](philosophers-path/) | `npm run build` → `Philosophers Path.html` |
+| [oia](oia/) | `npm run build` → `index.html` |
 
-On a touch screen, drag on the left side to walk and on the right to look. The map button opens the viewpoint list and guided walk. Landscape shows the widest view. The first walking or looking gesture enables the natural soundscape. Music is opt-in.
+Press <kbd>Space</kbd> for a guided walk or use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to explore. Drag to look around. Press <kbd>H</kbd> to hide the controls for a screenshot.
 
-### Source and builds
+---
 
-The project pins [Three.js 0.187.0](https://www.npmjs.com/package/three/v/0.187.0) and Vite 8.3.1. Use a recent Node.js with npm. Desktop Chromium with hardware acceleration gives the best tested experience.
-
-- `npm run build` creates a static site in `dist/` with relative paths. Serve this directory over HTTP.
-- `npm run preview` serves the built site locally.
-- `npm run standalone` rebuilds the site and embeds scripts, styles and textures in `Staubbach.html`.
-- Append `?lite` to reduce plant distances, resolution, antialiasing and shadow resolution, or `?high` to force the high settings.
-
-### Rendering notes
-
-- **Scale.** Each world unit is one metre. The eye is 1.65 m above the triangulated path. The waterfall leaves the rim at 310.6 m in scene coordinates and meets a basin at 12.75 m. The terrain, settlement and route are an artistic reconstruction guided by the supplied photograph and additional [Staubbach views](https://www.jimzuckerman.com/blog-post/staubbach-falls-lauterbrunnen-switzerland). The layout and hiking signs are illustrative.
-- **Lighting.** A filtered HDR cubemap captured in the valley supplies indirect environment lighting and reflections. A half-resolution screen-space pass estimates nearby diffuse bounce and contact occlusion from depth and linear radiance. A directional shadow map follows the walker. A GPU luminance meter drives exposure adaptation before tone mapping, lens distortion, chromatic separation and grain. On hardware lacking renderable floating-point color, the renderer falls back to a lower dynamic range.
-- **Water.** Moving layers use the time of flight of falling water. A depth-limited ray march integrates mist and shafts of light. Windblown spray, ripple shading, and wet stone finish the base.
-- **Geometry.** The terrain, cliff walls, snow ridges, chalet exteriors, fences, vegetation and signposts are built from code. Close flowers and trees use geometry. Distant vegetation uses procedurally drawn cutouts. The walk is bounded around the paths, with exterior-only buildings. The environment probe is static and the local bounce pass can only sample surfaces visible to the camera.
-- **Audio.** Web Audio synthesizes the water, wind, cowbells, footfalls, piano and pads locally. The waterfall is spatialized and gains high frequencies as the listener approaches.
-
-### Material sources
-
-The surface scans are [Poly Haven CC0 assets](https://polyhaven.com/license), bundled as WebP diffuse and OpenGL normal maps. All seven material pairs are in `public/textures/`.
-
-| Use | Source |
-| --- | --- |
-| Fractured stone and wet boulders | [Rock Face 03](https://polyhaven.com/a/rock_face_03) |
-| Stratified cliff detail | [Cliff Side](https://polyhaven.com/a/cliff_side) |
-| Chalet timber | [Rough Wood](https://polyhaven.com/a/rough_wood) |
-| Fence and post grain | [Wood Planks Grey](https://polyhaven.com/a/wood_planks_grey) |
-| Wheel tracks | [Gravel Ground 01](https://polyhaven.com/a/gravel_ground_01) |
-| Smaller stones | [Gravel](https://polyhaven.com/a/gravel) |
-| Meadow soil | [Leafy Grass](https://polyhaven.com/a/leafy_grass) |
-
-The [Three.js license](THREE-LICENSE.txt) is also included inside the single-file edition.
+<p align="center">
+  <a href="film/README.md">How to render the 20-second Staubbach film</a> &nbsp;·&nbsp; <a href="https://x.com/Bhavani_00007">Follow @Bhavani_00007 on X</a>
+</p>

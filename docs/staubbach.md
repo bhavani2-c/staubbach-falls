@@ -1,0 +1,75 @@
+# <img src="icons/peaks.svg" width="34" height="34" align="absmiddle" alt=""> Staubbach Falls
+
+**Lauterbrunnen, Switzerland** &nbsp;·&nbsp; [All three walks](../README.md) &nbsp;·&nbsp; [Original prompt](../PROMPT.txt) &nbsp;·&nbsp; [Source code](../src/)
+
+<img src="images/staubbach-meadow.webp" width="100%" alt="Wildflowers along a timber fence, a chalet and Staubbach Falls against the Alps">
+
+Follow the gravel tracks past the chalet. At the yellow sign, take the right fork through the spruce trees and look up into the spray.
+
+<p align="center">
+  <img src="images/staubbach-chalet.webp" width="49%" alt="Geraniums along a timber balcony beneath the waterfall">
+  <img src="images/staubbach-falls.webp" width="49%" alt="Looking up the waterfall to the limestone rim">
+  <br><em>The chalet balcony and the view from the foot of the falls.</em>
+</p>
+
+## Take the walk
+
+From the repository root, run `npm ci` and `npm run dev`, then open the local URL in a WebGL 2 browser. To take the walk offline, run `npm run standalone` and open **Staubbach.html**. The generated file includes the scene, Three.js, and all 14 texture maps.
+
+Press **Space** in the meadow to start the six-minute guided walk. The route follows the right fork and ends facing up at the falls. Drag to look around at any point. Press any movement key to take over.
+
+| Action | Control |
+| --- | --- |
+| Walk and sidestep | W A S D |
+| Walk faster | Hold Shift |
+| Look around | Drag, or double-click to capture the mouse |
+| Release mouse or stop following | Esc |
+| Turn and tilt with keys | Left and right arrows, Q and E |
+| Move forward and back | Up and down arrows |
+| Follow the trail or stop | Space |
+| Jump to the meadow, chalet, falls, or junction | 1, 2, 3, 4 |
+| Nature sounds and piano | N and M independently |
+| Open controls | Map icon or ? |
+| Toggle full screen | F |
+| Hide or show controls | H |
+
+On a touch screen, drag on the left side to walk and on the right to look. The map button opens the viewpoint list and guided walk. Landscape shows the widest view. The first walking or looking gesture enables the natural soundscape. Music is opt-in.
+
+## Source and builds
+
+The project pins [Three.js 0.187.0](https://www.npmjs.com/package/three/v/0.187.0) and Vite 8.3.1. Use a recent Node.js with npm. Desktop Chromium with hardware acceleration gives the best tested experience.
+
+- `npm run build` creates a static site in `dist/` with relative paths. Serve this directory over HTTP.
+- `npm run preview` serves the built site locally.
+- `npm run standalone` rebuilds the site and embeds scripts, styles and textures in `Staubbach.html`.
+- Append `?lite` to reduce plant distances, resolution, antialiasing and shadow resolution, or `?high` to force the high settings.
+
+## Rendering notes
+
+- **Scale.** Each world unit is one metre. The eye is 1.65 m above the triangulated path. The waterfall leaves the rim at 310.6 m in scene coordinates and meets a basin at 12.75 m. The terrain, settlement and route are an artistic reconstruction guided by the supplied photograph and additional [Staubbach views](https://www.jimzuckerman.com/blog-post/staubbach-falls-lauterbrunnen-switzerland). The layout and hiking signs are illustrative.
+- **Lighting.** A filtered HDR cubemap captured in the valley supplies indirect environment lighting and reflections. A half-resolution screen-space pass estimates nearby diffuse bounce and contact occlusion from depth and linear radiance. A directional shadow map follows the walker. A GPU luminance meter drives exposure adaptation before tone mapping, lens distortion, chromatic separation and grain. On hardware lacking renderable floating-point color, the renderer falls back to a lower dynamic range.
+- **Water.** Moving layers use the time of flight of falling water. A depth-limited ray march integrates mist and shafts of light. Windblown spray, ripple shading, and wet stone finish the base.
+- **Geometry.** The terrain, cliff walls, snow ridges, chalet exteriors, fences, vegetation and signposts are built from code. Close flowers and trees use geometry. Distant vegetation uses procedurally drawn cutouts. The walk is bounded around the paths, with exterior-only buildings. The environment probe is static and the local bounce pass can only sample surfaces visible to the camera.
+- **Audio.** Web Audio synthesizes the water, wind, cowbells, footfalls, piano and pads locally. The waterfall is spatialized and gains high frequencies as the listener approaches.
+
+## Material sources
+
+The surface scans are [Poly Haven CC0 assets](https://polyhaven.com/license), bundled as WebP diffuse and OpenGL normal maps. All seven material pairs are in [`public/textures/`](../public/textures/).
+
+| Use | Source |
+| --- | --- |
+| Fractured stone and wet boulders | [Rock Face 03](https://polyhaven.com/a/rock_face_03) |
+| Stratified cliff detail | [Cliff Side](https://polyhaven.com/a/cliff_side) |
+| Chalet timber | [Rough Wood](https://polyhaven.com/a/rough_wood) |
+| Fence and post grain | [Wood Planks Grey](https://polyhaven.com/a/wood_planks_grey) |
+| Wheel tracks | [Gravel Ground 01](https://polyhaven.com/a/gravel_ground_01) |
+| Smaller stones | [Gravel](https://polyhaven.com/a/gravel) |
+| Meadow soil | [Leafy Grass](https://polyhaven.com/a/leafy_grass) |
+
+The [Three.js license](../THREE-LICENSE.txt) is also included inside the single-file edition.
+
+For a short camera tour, [render the 20-second film](../film/README.md) with six viewpoints and a piano score.
+
+---
+
+[← All three walks](../README.md) &nbsp;·&nbsp; [Follow me on X @Bhavani_00007](https://x.com/Bhavani_00007)

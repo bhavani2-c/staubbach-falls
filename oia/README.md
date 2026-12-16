@@ -1,10 +1,20 @@
-# Oia · A walk above the caldera
+# <img src="../docs/icons/dome.svg" width="34" height="34" align="absmiddle" alt=""> Oia
 
-Run `npm ci` and `npm run build` in this directory. Open the generated **index.html** directly in a hardware-accelerated browser. It includes Three.js 0.187.0, the full scene, materials, shaders, sounds and controls in one file. No connection or server is required for playback. The renderer uses WebGL 2 with floating-point render targets. A landscape window shows the full breadth of the village and caldera.
+**Santorini, Greece** &nbsp;·&nbsp; [All three walks](../README.md) &nbsp;·&nbsp; [Original prompt](PROMPT.txt) &nbsp;·&nbsp; [Source code](src/)
 
-[Original scene prompt](PROMPT.txt) · [Source code](src/) · [All three walks](../README.md)
+<img src="../docs/images/oia-steps.webp" width="100%" alt="Cascading bougainvillea and whitewashed steps above a blue dome and the Aegean">
+
+Descend the stone steps past the blue door and flowering bougainvillea. From the last landing, watch the boats pass the church dome below.
+
+<p align="center">
+  <img src="../docs/images/oia-door.webp" width="49%" alt="A weathered blue door beside terracotta pots of geraniums">
+  <img src="../docs/images/oia-overlook.webp" width="49%" alt="A blue church dome and bell tower overlooking sailboats in the caldera">
+  <br><em>The blue door at the bend and the church above the caldera.</em>
+</p>
 
 ## Take the walk
+
+Run `npm ci` and `npm run build` in this directory. Open the generated **index.html** directly in a hardware-accelerated browser. It includes Three.js 0.187.0, the full scene, materials, shaders, sounds and controls in one file. No connection or server is required for playback. The renderer uses WebGL 2 with floating-point render targets. A landscape window shows the full breadth of the village and caldera.
 
 | Action | Desktop |
 | --- | --- |
@@ -46,3 +56,7 @@ For a lighter render, append `?lite` to the URL. Touch devices use that profile 
 ## Visual references
 
 The supplied photograph guided the wide-angle composition. Additional studies of the [stairway and church proportions](https://i.pinimg.com/736x/d5/89/40/d589409f0d5cbb787b09cc026fb4bd7c.jpg) and [vaults, bells and sea](https://images.squarespace-cdn.com/content/v1/6115d66cb356dc2356e173ca/1628833874268-BOY2NFJHHF4M8RIHN0DJ/Santorini7.jpg) guided the modeling. All scenery is generated in code.
+
+---
+
+[← All three walks](../README.md) &nbsp;·&nbsp; [Follow me on X @Bhavani_00007](https://x.com/Bhavani_00007)

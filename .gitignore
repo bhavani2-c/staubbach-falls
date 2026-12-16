@@ -1,0 +1,33 @@
+# Local dependencies, tool caches and build products
+node_modules/
+dist/
+.vite/
+__pycache__/
+.venv/
+.DS_Store
+.env
+.env.*
+/Staubbach.html
+/shots/
+*.zip
+*.tar.gz
+
+# Rendered frames, sample cache, recordings and intermediate media
+/film/output/
+/film/cache/
+*.[mM][pP]4
+*.m4v
+*.mkv
+*.webm
+*.mov
+*.MOV
+*.avi
+*.h264
+*.hevc
+*.yuv
+*.wav
+*.aac
+*.m4a
+*.flac
+*.mp3
+*.npy

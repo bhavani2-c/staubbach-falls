@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#253026">
+  <title>Staubbach · A walk through Lauterbrunnen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23283531'/%3E%3Cpath d='M3 25L13 7L20 18L24 12L30 25Z' fill='%23fff8e9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="First-person walk in Lauterbrunnen Valley" tabindex="0"></canvas>
+  <div id="loading" role="status"><span>BERNESE OBERLAND</span><h1>Staubbach</h1><div><i></i></div></div>
+  <div id="stick" hidden><i></i></div>
+  <aside class="hud" id="hint"><span class="desktop">W A S D&nbsp; to walk&nbsp;&nbsp; · &nbsp;&nbsp;Drag to look</span><span class="mobile">Drag left to walk&nbsp;&nbsp; · &nbsp;&nbsp;Drag right to look</span></aside>
+  <nav class="hud" aria-label="Walk controls">
+    <button id="sound" title="Nature sounds (N)" aria-label="Nature sounds" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/><path class="on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 10 5 5m-5 0 5-5"/></svg>
+    </button>
+    <button id="music" title="Piano and pads (M)" aria-label="Music" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2.5V15M9 9l11-2.5"/><ellipse cx="5.9" cy="17.6" rx="3.1" ry="2.4"/><ellipse cx="17" cy="15.1" rx="3" ry="2.4"/></svg>
+    </button>
+    <span class="divider"></span>
+    <button id="guideButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="guide" aria-label="Viewpoints and controls" title="Viewpoints and controls (?)">
+      <svg viewBox="0 0 24 24"><path d="M2 6.5 8.3 4l7.4 2.5L22 4v14l-6.3 2.5-7.4-2.5L2 20.5zM8.3 4v14m7.4-11.5v14"/></svg>
+    </button>
+    <button id="screen" title="Full screen (F)" aria-label="Full screen" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path class="off" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path class="on" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg>
+    </button>
+  </nav>
+  <aside class="hud" id="guide" role="dialog" aria-labelledby="title" hidden>
+    <button id="closeGuide" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="title">Lauterbrunnen</h2>
+    <p class="region">BERNESE OBERLAND &nbsp; / &nbsp; SWITZERLAND</p>
+    <button data-view="0">Meadow path<kbd>1</kbd></button>
+    <button data-view="1">Chalet balcony<kbd>2</kbd></button>
+    <button data-view="2">Staubbach Falls<kbd>3</kbd></button>
+    <button data-view="3">Trail junction<kbd>4</kbd></button>
+    <button id="walk" aria-pressed="false"><span id="walkLabel">Follow the trail</span><kbd>Space</kbd></button>
+    <div class="desktop keys">
+      <p>Walk <span>W A S D</span></p><p>Walk faster <span>Shift</span></p>
+      <p>Look around <span>Drag</span></p><p>Lock mouse <span>Double-click</span></p>
+      <p>Release mouse <span>Esc</span></p><p>Hide controls <span>H</span></p>
+    </div>
+    <p class="mobile keys">Drag on the left to walk and on the right to look around.</p>
+  </aside>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

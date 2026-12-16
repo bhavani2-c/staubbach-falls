@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Philosopher’s Path · Kyoto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🌸%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f6efe7;color:#fffdf6;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#faf6ef;color:#5b4942;transition:opacity .72s,visibility .72s;z-index:3}
+#loading.out{opacity:0;visibility:hidden;pointer-events:none}
+#loading div{font:22px Georgia,'Hiragino Mincho ProN',serif;letter-spacing:.27em;margin:19px 0 9px;padding-left:.27em}
+#loading small{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+#loading svg{width:44px;animation:breeze 9s linear infinite}
+@keyframes breeze{to{transform:rotate(360deg)}}
+#bar{width:105px;height:1px;background:#e4d7ce;margin:23px 0}
+#bar span{display:block;height:1px;background:#9f716c;transition:width .4s;width:3%}
+#hud{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right));transition:opacity .65s;outline:none}
+#hud.idle:not(:hover):not(.open):not(:focus-within){opacity:.38}
+#hud.hide{opacity:0;pointer-events:none}
+nav{display:flex;justify-content:flex-end;gap:8px}
+button{border:0;cursor:pointer;color:inherit;font:inherit;padding:0;background:none;display:inline-flex;align-items:center;justify-content:center}
+nav button,#info{background:rgba(29,26,23,.49);border:1px solid #fff4;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 10px #29191314}
+nav button{width:39px;height:39px;border-radius:100%;transition:background .2s}
+nav button:hover,nav button[aria-expanded=true]{background:rgba(38,32,29,.8)}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed=false] .on,button[aria-pressed=true] .off{display:none}
+#info{position:absolute;right:0;bottom:54px;width:min(300px,90vw);max-height:calc(100dvh - 94px);overflow:auto;background:rgba(26,25,21,.75);padding:22px 24px;border-radius:18px;box-shadow:0 8px 28px #2815061f}
+h1{font:26px/1.17 Georgia,serif;margin:0 0 4px;letter-spacing:-.025em}
+.caption{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+dl{margin:17px 0 0;border-block:1px solid #fff3;padding:12px 0}
+dl div,#info button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:30px;font-size:13px}
+dd{margin:0;color:#ffdcd0;font-size:12px}
+#info button{min-height:35px;color:#fffbf1}
+#info button:first-of-type{margin-top:10px}
+#info button:hover{color:#ffdcd0}
+#info button span{opacity:.75}
+#joystick{display:none;border:1px solid #fff9;position:fixed;width:92px;height:92px;border-radius:100%;background:#0002;pointer-events:none}
+#joystick i{display:block;background:#fffc;border-radius:100%;width:33px;height:33px;margin:28.5px}
+@media (pointer:coarse){#hud{right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}nav button{width:42px;height:42px}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="First-person walk along Philosopher’s Path in Kyoto"></canvas>
+<div id="loading" role="status">
+  <svg viewBox="-24 -24 48 48" fill="#d79992"><path id="p" d="M0 0 C-6-3-14-17-3-22 L0-18 3-22 C14-17 6-3 0 0Z"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/></svg>
+  <div lang="ja">哲学の道</div><small>Philosopher’s Path</small><div id="bar"><span></span></div>
+</div>
+<div id="joystick"><i></i></div>
+<aside id="hud">
+<section id="info" hidden>
+<h1>Philosopher’s Path</h1>
+<div class="caption">Higashiyama &nbsp;·&nbsp; Kyoto</div>
+<dl id="guide">
+<div><dt>Walk</dt><dd>W A S D &nbsp; / &nbsp; ↑ ↓</dd></div>
+<div><dt>Look around</dt><dd>Drag &nbsp; / &nbsp; ← →</dd></div>
+<div><dt>Guided stroll</dt><dd>Space</dd></div>
+<div><dt>Path · Lantern · Bridge</dt><dd>1 &nbsp; 2 &nbsp; 3</dd></div>
+<div><dt>Water’s edge</dt><dd>4</dd></div>
+<div><dt>Sound · Music</dt><dd>M &nbsp; B</dd></div>
+<div><dt>Hide controls</dt><dd>H</dd></div>
+</dl>
+<button id="music" aria-pressed="true">Include music <span class="on">On</span><span class="off">Off</span></button>
+<button id="home">Return to the path <span>↺</span></button>
+<button id="bridge">Visit the bridge <span>→</span></button>
+<button id="screen">Full screen <span>⛶</span></button>
+</section>
+<nav>
+<button id="stroll" title="Guided stroll (Space)" aria-label="Guided stroll" aria-pressed="false"><svg viewBox="0 0 24 24"><g class="off"><circle cx="14" cy="4" r="1.55"/><path d="m5 12 2-3 5-2 4 5 3 1m-7-6-2 7-5 7m5-7 5 2 1 5"/></g><path class="on" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+<button id="sound" title="Sound (M)" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q5 6 0 12"/></svg></button>
+<button id="help" title="Walking controls" aria-label="Walking controls" aria-expanded="false" aria-controls="info"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+</nav></aside>
+<!-- bundle -->
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a42">
+<title>Oia · A walk above the caldera</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231267a4' d='M2 22a14 14 0 0 1 28 0v8H2Z'/%3E%3Cpath fill='%23eee' d='M2 23h28v7H2z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;user-select:none;overscroll-behavior:none;background:#143957;color:white;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+canvas{position:absolute;inset:0;display:block;height:100%;width:100%;touch-action:none;cursor:grab;outline:0}canvas:active{cursor:grabbing}
+#loader{position:fixed;inset:0;z-index:5;background:linear-gradient(#eadecc,#f9edd4 48%,#286494 48.1%,#164269);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity .55s;pointer-events:none}
+#loader b{font:italic 72px Georgia,serif;margin-top:-11vh;text-shadow:0 2px 20px #7b6e5d42;color:#144a75}
+#loader span{margin-top:8vh;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;text-align:center}
+.done #loader{opacity:0}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#tools,#guide,#hint{position:fixed;border:1px solid #ffffff42;background:#1023308c;box-shadow:0 1px 8px #221b1218;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#tools{right:max(env(safe-area-inset-right),20px);bottom:max(env(safe-area-inset-bottom),20px);display:flex;align-items:center;border-radius:30px;padding:4px;transition:opacity .3s}
+#tools button{width:39px;height:39px;display:grid;place-content:center;border-radius:50%}
+#tools button:hover,#guide button:hover{background:#ffffff2b}
+button:focus-visible{outline:2px solid #fff}
+#tools button[aria-pressed=true]{background:#fff1d9;color:#17354e}
+[aria-pressed=true] .off,[aria-pressed=false] .on,.clean #tools,.clean #hint,.clean #guide,.clean #pad,[hidden]{display:none!important}
+#hint{bottom:22px;left:20px;font-size:13px;font-weight:500;border-radius:24px;padding:11px 19px;pointer-events:none;transition:opacity .6s}
+#hint span{margin:0 9px;color:#fbeacc}
+#guide{right:20px;bottom:78px;padding:19px 18px 17px;width:min(322px,calc(100% - 40px));border-radius:17px;background:#0d2639ce;max-height:calc(100dvh - 95px);overflow:auto}
+#guide h1{font:italic 28px Georgia,serif;margin:0 0 10px}
+#guide h1 span{font:500 10px system-ui;letter-spacing:.22em;text-transform:uppercase;vertical-align:middle;margin-left:8px}
+#guide p{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin:10px 0}
+kbd{font:500 12px system-ui;color:#ffe4c2}
+#guide nav{border-top:1px solid #ffffff42;margin-top:17px;padding-top:9px}
+#guide button{display:flex;gap:11px;align-items:center;font-size:13px;padding:9px 6px;width:100%;border-radius:6px}
+#pad{position:fixed;display:none;left:24px;bottom:23px;width:86px;height:86px;border:1px solid #ffffff99;background:#13273842;border-radius:100%;touch-action:none;align-items:center;justify-content:center}
+#pad i{position:absolute;height:34px;width:34px;border-radius:50%;background:#fff9ecbd;box-shadow:0 2px 12px #0003}
+.touchOnly{display:none}
+@media(pointer:coarse){#pad{display:flex}.keys,#guide .keys{display:none}.touchOnly{display:inline}#hint{bottom:128px;left:50%;transform:translateX(-50%);white-space:nowrap}#tools{right:14px}}
+@media(max-width:620px){#hint{top:18px;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px}#tools button{height:36px;width:36px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D walk through Oia. Drag to look, WASD to walk. Press space for a guided stroll." tabindex="0"></canvas>
+<div id="loader"><b>Oia</b><span role="status">Santorini, Greece</span></div>
+<div id="hint"><div class="keys">WASD to walk<span>·</span>Drag to look<span>·</span>Space to stroll</div><div class="touchOnly">Move with the pad<span>·</span>Drag to look</div></div>
+<div id="pad" role="group" aria-label="Movement pad"><i></i></div>
+<section id="guide" hidden aria-label="Walk controls">
+<h1>Oia <span>Santorini</span></h1>
+<p class="keys">Walk <kbd>W A S D</kbd></p>
+<p class="keys">Look around <kbd>Drag or ← →</kbd></p>
+<p class="keys">Stroll or pause <kbd>Space</kbd></p>
+<p class="keys">Hide or show controls <kbd>H</kbd></p>
+<p class="touchOnly">Move with the pad and drag to look around.</p>
+<nav aria-label="Jump to viewpoint">
+<button data-pose="0"><kbd>1</kbd>Upper steps</button>
+<button data-pose="1"><kbd>2</kbd>Blue door</button>
+<button data-pose="2"><kbd>3</kbd>Caldera overlook</button>
+</nav>
+</section>
+<nav id="tools" aria-label="Walk tools">
+<button id="tour" aria-label="Guided stroll" aria-pressed="false" title="Guided stroll (Space)"><svg viewBox="0 0 24 24"><path class="off" d="M7 4.5 19 12 7 19.5Z"/><path class="on" stroke-width="3" d="M8 5v14M16 5v14"/></svg></button>
+<button id="sound" aria-label="Sound" aria-pressed="false" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M16.4 8.5a5 5 0 0 1 0 7M19 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+<button id="music" aria-label="Music" aria-pressed="false" title="Music (B)"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="17.3" rx="3" ry="2.25"/><ellipse cx="17" cy="15.3" rx="3" ry="2.25"/></svg></button>
+<button id="help" aria-pressed="false" aria-label="Controls and viewpoints" title="Controls and viewpoints (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.3a2.46 2.46 0 1 1 4 2c-1.29.97-1.6 1.28-1.6 2.15M12 16.7h.01"/></svg></button>
+<button id="full" aria-label="Fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</nav>
+<!--bundle-->
+</body>
+</html>
